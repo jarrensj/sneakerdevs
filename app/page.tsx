@@ -1,6 +1,8 @@
 import Link from "next/link";
 
 export default function Home() {
+  const discordUrl = process.env.DISCORD_URL;
+
   return (
     <main className="min-h-screen bg-background text-foreground p-6 md:p-12 max-w-2xl">
       <header className="mb-12">
@@ -49,11 +51,13 @@ export default function Home() {
               instagram
             </Link>
           </li>
-          <li>
-            <Link href="https://discord.gg/omakase" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-muted-foreground transition-colors">
-              discord
-            </Link>
-          </li>
+          {discordUrl && (
+            <li>
+              <Link href={discordUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-muted-foreground transition-colors">
+                discord
+              </Link>
+            </li>
+          )}
           <li>
             <Link href="mailto:contact@sneakerdevs.com" className="underline underline-offset-4 hover:text-muted-foreground transition-colors">
               email
